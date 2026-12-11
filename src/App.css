@@ -1,0 +1,912 @@
+
+/* ==========================================================
+   SURICATA EVE LOG VIEWER
+   Complete application stylesheet
+   ========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL STYLES
+   ========================================================== */
+
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.dashboard-content {
+  flex: 1;
+  width: 100%;
+}
+
+.dashboard-footer {
+  margin-top: auto;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   2. HEADER
+   ========================================================== */
+
+.dashboard-header {
+  padding: 22px 0 26px;
+  background: linear-gradient(120deg, #0f172a, #172554);
+  color: #ffffff;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.brand-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-align: left;
+}
+
+.brand-subtitle {
+  color: #94a3b8;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.loaded-file {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.upload-button {
+  cursor: pointer;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.header-title {
+  padding-top: 22px;
+  text-align: center;
+}
+
+.header-title h2 {
+  margin: 0 0 5px;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.header-title p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+
+/* ==========================================================
+   3. DASHBOARD STATISTICS
+   ========================================================== */
+
+.stats-card {
+  height: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.07);
+}
+
+.stats-label {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stats-value {
+  color: #0f172a;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.stats-icon {
+  font-size: 20px;
+}
+
+
+/* ==========================================================
+   4. EVENT PANEL AND TOOLBAR
+   ========================================================== */
+
+.event-panel {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.event-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.event-toolbar > div {
+  min-width: 145px;
+}
+
+.event-toolbar .form-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.event-toolbar .form-select {
+  min-width: 145px;
+  border-color: #cbd5e1;
+  border-radius: 6px;
+  color: #334155;
+  font-size: 12px;
+}
+
+.event-toolbar .form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12);
+}
+
+
+/* ==========================================================
+   5. EVENT LIST AND EVENT CARD
+   ========================================================== */
+
+.event-list {
+  background: #ffffff;
+}
+
+.event-row {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e8edf3;
+  background: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+.event-row:hover {
+  background: #fafcff;
+}
+
+.event-row:last-child {
+  border-bottom: none;
+}
+
+
+/* Event header */
+
+.event-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.event-labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.event-timestamp {
+  color: #8491a3;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   6. EVENT TYPE BADGES
+   ========================================================== */
+
+.event-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.35px;
+}
+
+.event-type-alert {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.event-type-dns {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.event-type-http {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.event-type-flow {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.event-type-fileinfo {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.event-type-ssh {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.event-type-anomaly {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+
+/* ==========================================================
+   7. ALERT SEVERITY BADGES
+   ========================================================== */
+
+.severity-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+}
+
+.severity-critical {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.severity-high {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.severity-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.severity-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.severity-unknown {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+
+/* ==========================================================
+   8. EVENT SUMMARY
+   ========================================================== */
+
+.event-summary {
+  margin: 0 0 12px;
+  color: #263449;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   9. SOURCE AND DESTINATION NETWORK FLOW
+   ========================================================== */
+
+.event-network {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  gap: 14px;
+  padding: 9px 12px;
+  border: 1px solid #e8edf3;
+  border-radius: 7px;
+  background: #f8fafc;
+}
+
+.network-endpoint {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.endpoint-label {
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.network-endpoint strong {
+  color: #334155;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.network-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+
+/* ==========================================================
+   10. EVENT METADATA
+   ========================================================== */
+
+.event-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.metadata-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #edf0f4;
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 10px;
+}
+
+.metadata-item span {
+  color: #94a3b8;
+}
+
+.metadata-item strong {
+  color: #475569;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   11. RAW EVENT BUTTON
+   ========================================================== */
+
+.event-row-footer {
+  margin-top: 11px;
+  text-align: right;
+}
+
+.raw-event-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.raw-event-button:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.raw-event-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+
+/* ==========================================================
+   12. RAW JSON VIEWER
+   Keep this dark, full-width layout
+   ========================================================== */
+
+.event-json-container {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #263449;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.event-json-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #29364b;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.event-json {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: left;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.event-json code {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+}
+
+
+/* ==========================================================
+   13. EMPTY EVENT STATE
+   ========================================================== */
+
+.empty-state {
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.empty-state i {
+  color: #94a3b8;
+  font-size: 35px;
+}
+
+.empty-state h6 {
+  margin-top: 15px;
+  color: #334155;
+  font-weight: 700;
+}
+
+.empty-state p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+
+/* ==========================================================
+   14. JSON PARSING ERRORS
+   ========================================================== */
+
+.parse-errors {
+  margin-top: 22px;
+  overflow: hidden;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fffafa;
+}
+
+.parse-errors-header {
+  padding: 13px 16px;
+  border-bottom: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.parse-error-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid #fee2e2;
+  color: #7f1d1d;
+  font-size: 12px;
+}
+
+.parse-error-item:last-child {
+  border-bottom: none;
+}
+
+.parse-error-raw {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  color: #991b1b;
+  font-family: monospace;
+}
+
+
+/* ==========================================================
+   15. FOOTER
+   ========================================================== */
+
+.dashboard-footer {
+  padding: 17px 0;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11px;
+  text-align: center;
+}
+
+
+/* ==========================================================
+   16. RESPONSIVE DESIGN
+   ========================================================== */
+
+@media (max-width: 767px) {
+  .dashboard-content {
+    padding-top: 18px;
+    padding-bottom: 25px;
+  }
+
+  .header-title h2 {
+    font-size: 21px;
+  }
+
+  .loaded-file {
+    max-width: 140px;
+  }
+
+  .event-toolbar {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .event-toolbar > div {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .event-toolbar .form-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .event-row {
+    padding: 14px;
+  }
+
+  .event-timestamp {
+    font-size: 10px;
+  }
+
+  .event-network {
+    gap: 9px;
+  }
+
+  .network-endpoint strong {
+    font-size: 10px;
+  }
+
+  .stats-value {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-header {
+    padding: 16px 0 20px;
+  }
+
+  .header-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-title {
+    padding-top: 18px;
+  }
+
+  .header-title h2 {
+    font-size: 20px;
+  }
+
+  .event-toolbar > div {
+    flex-basis: 100%;
+  }
+
+  .event-network {
+    width: 100%;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .network-endpoint {
+    flex: 1;
+  }
+
+  .event-json {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-title {
+    font-size: 16px;
+  }
+
+  .brand-subtitle {
+    font-size: 8px;
+  }
+
+  .upload-button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .event-row-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.dashboard-footer {
+  margin-top: auto;
+  padding: 17px 0;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.dashboard-footer strong {
+  color: #334155;
+  font-weight: 700;
+}
+
+.footer-separator {
+  margin: 0 7px;
+  color: #cbd5e1;
+}
+
+.footer-credit {
+  color: #94a3b8;
+}
+
+@media (max-width: 576px) {
+  .dashboard-footer .container {
+    justify-content: center !important;
+    text-align: center;
+  }
+}
+
+
+/* ==========================================================
+   SECURITY ANALYTICS
+   ========================================================== */
+
+.analytics-section {
+  margin-bottom: 24px;
+}
+
+.analytics-heading {
+  display: block;
+  gap: 12px;
+  padding:20px;
+  margin-bottom: 14px;
+  margin-top: 14px;
+}
+
+.analytics-heading h4 {
+  margin: 0 0 4px;
+  color: #172033;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.analytics-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.analytics-count {
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-card {
+  min-width: 0;
+  width: 100%;
+  position: relative;
+}
+
+.analytics-card .recharts-responsive-container {
+  width: 100% !important;
+  min-width: 0;
+}
+
+.analytics-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.analytics-card-heading h5 {
+  margin: 0;
+  color: #263449;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.analytics-card-heading span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.analytics-timeline-card {
+  grid-column: 1 / -1;
+}
+
+.analytics-empty,
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: #94a3b8;
+  font-size: 12px;
+  text-align: center;
+}
+
+.analytics-card .recharts-wrapper {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-timeline-card {
+    grid-column: auto;
+  }
+
+  .analytics-card {
+    padding: 12px;
+  }
+}
+
+.chart-container {
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+  position: relative;
+}
+
+.error-message{
+  color: red;
+  text-align: right;
+}
+
+.support-text{
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-align: right;
+}

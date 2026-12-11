@@ -1,16 +1,157 @@
-# React + Vite
+# Suricata EVE Log Viewer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A browser-based network security log analyzer built with React and JavaScript. It allows users to upload Suricata EVE JSONL log files, explore network security events, filter and sort records, and inspect raw event data through an interactive dashboard.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **JSONL File Upload:** Upload Suricata EVE log files directly from your local machine.
+- **Event Parsing:** Parse JSONL records individually and report malformed lines without stopping the entire import.
+- **Event Dashboard:** View event statistics, including total events, alerts, critical alerts, and invalid records.
+- **Event Classification:** Identify different event types, including Alert, DNS, HTTP, Flow, SSH, Fileinfo, and Anomaly.
+- **Filtering:** Filter events by event type and alert severity.
+- **Sorting:** Sort events by timestamp in ascending or descending order.
+- **Severity Indicators:** Visually distinguish alert severity levels.
+- **Event Details:** Expand individual records to inspect their original JSON data.
+- **Analytics:** Visualize event distribution, alert severity, and event timelines.
+- **Responsive UI:** Dashboard layout adapts to different screen sizes.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript (ES6+)
+- Vite
+- Bootstrap 5
+- Bootstrap Icons
+- Recharts
+- Vitest
 
-## Expanding the Oxlint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Node.js (LTS version recommended)
+- npm
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+Navigate to the project directory:
+
+```bash
+cd <PROJECT_DIRECTORY>
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Run the Application
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:5173/
+```
+
+## Production Build
+
+Generate an optimized production build:
+
+```bash
+npm run build
+```
+
+The production-ready static files will be generated inside the `dist/` directory.
+
+To test the production build locally:
+
+```bash
+npm run preview
+```
+
+## Running Tests
+
+Run tests in watch mode:
+
+```bash
+npm test
+```
+
+Run all tests once:
+
+```bash
+npm run test:run
+```
+
+The project uses Vitest to test JSONL parsing and utility functions, including timestamp formatting, endpoint formatting, event summaries, and severity classification.
+
+## Supported Log Handling
+
+The application processes JSONL files line by line.
+
+- Valid JSON event objects are displayed.
+- Malformed JSON lines are reported separately.
+- Empty lines are ignored.
+- Invalid JSON values that are not event objects are reported as parsing errors.
+- Missing event properties are handled with fallback values where applicable.
+- Original event data is preserved for raw JSON inspection.
+
+The application also handles mixed Unix timestamp formats (seconds and milliseconds), IPv4 and IPv6 addresses, and events with missing severity information.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── Header.jsx
+│   ├── DashboardStats.jsx
+│   ├── EventToolbar.jsx
+│   ├── EventList.jsx
+│   ├── EventRow.jsx
+│   ├── EventDetails.jsx
+│   ├── ParseErrors.jsx
+│   ├── Footer.jsx
+│   └── AnalyticsDashboard.jsx
+│
+├── utils/
+│   ├── parseEveLogs.js
+│   ├── formatTimestamp.js
+│   ├── formatEndpoint.js
+│   ├── formatEventSummary.js
+│   └── getSeverityInfo.js
+│
+├── App.jsx
+├── App.css
+├── index.css
+└── main.jsx
+```
+
+## Design Decisions
+
+- **Client-side processing:** Files are processed directly in the browser without requiring a backend server or database.
+- **Resilient parsing:** Each JSONL line is parsed independently so one malformed record does not prevent other valid events from being displayed.
+- **Separation of concerns:** UI components and utility functions are organized separately for maintainability.
+- **Data preservation:** Parsed records retain their original event data for inspection.
+- **Automated testing:** Vitest is used to validate core parsing and formatting behavior.
+
+## Limitations
+
+- The application currently processes uploaded files locally in the browser.
+- No server-side storage or user authentication is implemented.
+- The application is intended for viewing and analyzing Suricata EVE JSONL logs, not replacing a full SIEM platform.
+
+## AI Assistance
+
+AI tools were used as development assistance during parts of the implementation, including technical guidance, debugging, code review, and test preparation. The implementation was reviewed and tested during development.
+

@@ -13,9 +13,11 @@ function EventToolbar({
     <div className="d-flex flex-wrap align-items-end gap-3 p-3 bg-light border-bottom">
       {/* Event type filter */}
       <div>
-        
-
+        <label className="form-label small" htmlFor="event-type-filter">
+          Event type
+        </label>
         <select
+          id="event-type-filter"
           className="form-select form-select-sm"
           value={selectedType}
           onChange={(event) => onTypeChange(event.target.value)}
@@ -32,9 +34,11 @@ function EventToolbar({
 
       {/* Severity filter */}
       <div>
-        
-
+        <label className="form-label small" htmlFor="severity-filter">
+          Severity
+        </label>
         <select
+          id="severity-filter"
           className="form-select form-select-sm"
           value={selectedSeverity}
           onChange={(event) => onSeverityChange(event.target.value)}
@@ -51,8 +55,11 @@ function EventToolbar({
 
       {/* Sorting */}
       <div>
-        
+        <label className="form-label small" htmlFor="sort-order">
+          Sort order
+        </label>
         <select
+          id="sort-order"
           className="form-select form-select-sm"
           value={sortOrder}
           onChange={(event) => onSortChange(event.target.value)}

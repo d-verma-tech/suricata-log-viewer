@@ -1,23 +1,10 @@
 
-function DashboardStats({ events, errors }) {
-  // Total number of successfully parsed events
-  const totalEvents = events.length;
-
-  // Count alert events
-  const alertCount = events.filter(
-    (item) => item.data.event_type === "alert"
-  ).length;
-
-  // Count severity 1 alerts
-  const criticalCount = events.filter(
-    (item) =>
-      item.data.event_type === "alert" &&
-      Number(item.data.alert?.severity) === 1
-  ).length;
-
-  // Number of malformed JSONL lines
-  const invalidLines = errors.length;
-
+function DashboardStats({
+  totalEvents,
+  alertCount,
+  criticalCount,
+  invalidLines,
+}) {
   return (
     <section className="row g-3 mb-2 mt-2">
 

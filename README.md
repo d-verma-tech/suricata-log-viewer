@@ -27,7 +27,7 @@ A browser-based network security log analyzer built with React and JavaScript. I
 
 ## Prerequisites
 
-- Node.js (LTS version recommended)
+- Node.js (>=22.12.0)
 - npm
 
 ## Installation
@@ -35,13 +35,13 @@ A browser-based network security log analyzer built with React and JavaScript. I
 Clone the repository:
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/d-verma-tech/suricata-log-viewer.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd <PROJECT_DIRECTORY>
+cd suricata-log-viewer
 ```
 
 Install dependencies:
@@ -119,7 +119,6 @@ src/
 │   ├── EventToolbar.jsx
 │   ├── EventList.jsx
 │   ├── EventRow.jsx
-│   ├── EventDetails.jsx
 │   ├── ParseErrors.jsx
 │   ├── Footer.jsx
 │   └── AnalyticsDashboard.jsx
@@ -151,7 +150,11 @@ src/
 - No server-side storage or user authentication is implemented.
 - The application is intended for viewing and analyzing Suricata EVE JSONL logs, not replacing a full SIEM platform.
 
-## AI Assistance
+## AI Assistance Disclosure
 
-AI tools were used as development assistance during parts of the implementation, including technical guidance, debugging, code review, and test preparation. The implementation was reviewed and tested during development.
+AI tools were used as development assistance during parts of the implementation, including understanding the sample data, discussing implementation approaches, UI design, debugging, code review, and test preparation.
+
+I reviewed the suggestions, made the implementation decisions, and tested the application during development.
+
+For more details, see [Development Process & AI Assistance Log](submission-docs/DEVELOPMENT-PROCESS-&-AI-ASSISTANCE-LOG.md).
 

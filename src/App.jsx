@@ -1,5 +1,5 @@
 
-import { useState, useMemo } from "react";
+import { lazy, Suspense, useState, useMemo } from "react";
 
 import { parseEveLogs } from "./utils/parseEveLogs";
 import { normalizeTimestamp } from "./utils/formatTimestamp";
@@ -9,7 +9,10 @@ import EventToolbar from "./components/EventToolbar";
 import EventList from "./components/EventList";
 import ParseErrors from "./components/ParseErrors";
 import Footer from "./components/Footer";
-import AnalyticsDashboard from "./components/AnalyticsDashboard";
+
+const AnalyticsDashboard = lazy(
+  () => import("./components/AnalyticsDashboard")
+);
 
 import "./App.css";
 
@@ -28,13 +31,15 @@ function App() {
 
     if (!file) return;
 
+    handleResetFilters();
     setIsLoading(true);
     setErrorMessage("");
     setEvents([]);
     setErrors([]);
+    setFileName("");
 
     // Allow only supported file extensions
-    const allowedExtensions = [".jsonl", ".json", ".txt"];
+    const allowedExtensions = [".jsonl"];
     const fileName = file.name.toLowerCase();
 
     const isValidExtension = allowedExtensions.some((extension) =>
@@ -42,8 +47,9 @@ function App() {
     );
 
     if (!isValidExtension) {
-      setErrorMessage("Invalid file format. Please upload a JSONL, JSON, or TXT file.");
+      setErrorMessage("Invalid file format. Please upload a JSONL");
       setIsLoading(false);
+      setFileName("");
       event.target.value = "";
       return;
     }
@@ -54,12 +60,12 @@ function App() {
     if (file.size > MAX_FILE_SIZE) {
       setErrorMessage("File is too large. Maximum allowed size is 10 MB.");
       setIsLoading(false);
+      setFileName("");
       event.target.value = "";
       return;
     }
 
     try {
-      setIsLoading(true);
       const fileContent = await file.text();
       const result = parseEveLogs(fileContent);
 
@@ -67,6 +73,7 @@ function App() {
       setErrors(result.errors);
       setFileName(file.name);
     } catch (error) {
+      setFileName("");
       setErrorMessage("Unable to read the selected file.");
       console.error(error);
     } finally {
@@ -75,35 +82,36 @@ function App() {
     }
   }
 
-  const alertCount = events.filter(
-    (item) => item.data.event_type === "alert"
-  ).length;
-
-
-  const eventTypes = useMemo(
-    () =>
-      [...new Set(
-        events.map(({ data }) => data.event_type ?? "unknown")
-      )].sort(),
-    [events]
-  );
-
   const handleResetFilters = () => {
     setSelectedType("all");
     setSelectedSeverity("all");
     setSortOrder("newest");
   };
 
-  const criticalCount = events.filter(
-    (item) =>
-      item.data.event_type === "alert" &&
-      Number(item.data.alert?.severity) === 1
-  ).length;
+  const eventSummary = useMemo(() => {
+    let alertCount = 0;
+    let criticalCount = 0;
+    const eventTypes = new Set();
+
+    events.forEach(({ data }) => {
+      eventTypes.add(data.event_type ?? "unknown");
+
+      if (data.event_type === "alert") {
+        alertCount++;
+        if (Number(data.alert?.severity) === 1) {
+          criticalCount++;
+        }
+      }
+    });
+
+    return {
+      alertCount,
+      criticalCount,
+      eventTypes: [...eventTypes].sort(),
+    };
+  }, [events]);
 
   const filteredEvents = useMemo(() => {
-
-    console.log("Filtering and sorting events...");
-
     const filtered = events.filter((item) => {
       const log = item.data;
       const type = item.data.event_type ?? "unknown";
@@ -134,22 +142,27 @@ function App() {
       }
 
       return true;
-      
     });
 
-    return [...filtered].sort((a, b) => {
-      const timeA = normalizeTimestamp(a.data.timestamp);
-      const timeB = normalizeTimestamp(b.data.timestamp);
+    return filtered
+      .map((item) => ({
+        item,
+        normalizedTimestamp: normalizeTimestamp(item.data.timestamp),
+      }))
+      .sort((a, b) => {
+        const timeA = a.normalizedTimestamp;
+        const timeB = b.normalizedTimestamp;
 
-      // Events without valid timestamps go to the end.
-      if (timeA === null && timeB === null) return 0;
-      if (timeA === null) return 1;
-      if (timeB === null) return -1;
+        // Events without valid timestamps go to the end.
+        if (timeA === null && timeB === null) return 0;
+        if (timeA === null) return 1;
+        if (timeB === null) return -1;
 
-      return sortOrder === "newest"
-        ? timeB - timeA
-        : timeA - timeB;
-    });
+        return sortOrder === "newest"
+          ? timeB - timeA
+          : timeA - timeB;
+      })
+      .map(({ item }) => item);
   }, [events, selectedType, selectedSeverity, sortOrder]);
 
 
@@ -159,10 +172,19 @@ function App() {
       
       {events.length > 0 && (
         <>
-          <DashboardStats events={events} errors={errors} />
-          <AnalyticsDashboard events={events} />
+          <DashboardStats
+            totalEvents={events.length}
+            alertCount={eventSummary.alertCount}
+            criticalCount={eventSummary.criticalCount}
+            invalidLines={errors.length}
+          />
+          <Suspense
+            fallback={<div className="analytics-empty">Loading analytics...</div>}
+          >
+            <AnalyticsDashboard events={events} />
+          </Suspense>
           <EventToolbar
-            eventTypes={eventTypes}
+            eventTypes={eventSummary.eventTypes}
             selectedType={selectedType}
             onTypeChange={setSelectedType}
             selectedSeverity={selectedSeverity}

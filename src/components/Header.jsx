@@ -30,7 +30,7 @@ function Header({ onFileUpload, fileName, isLoading, errorMessage }) {
 
               <input
                 type="file"
-                accept=".jsonl,.json,.txt"
+                accept=".jsonl"
                 onChange={onFileUpload}
                 disabled={isLoading}
                 hidden
@@ -38,8 +38,6 @@ function Header({ onFileUpload, fileName, isLoading, errorMessage }) {
             </label>
           </div>
         </div>
-
-        <div className="support-text">Supported files: .jsonl, .json, .txt</div>
 
         {errorMessage && (
           <div className="error-message">{errorMessage}</div>

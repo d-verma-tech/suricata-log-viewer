@@ -93,6 +93,7 @@ function EventRow({ item }) {
           className="raw-event-button"
           onClick={() => setShowDetails((previous) => !previous)}
           aria-expanded={showDetails}
+          aria-label={`${showDetails ? "Hide" : "View"} raw event for line ${item.lineNumber}`}
         >
           <i
             className={`bi ${

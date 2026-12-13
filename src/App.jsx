@@ -31,12 +31,7 @@ function App() {
 
     if (!file) return;
 
-    handleResetFilters();
-    setIsLoading(true);
     setErrorMessage("");
-    setEvents([]);
-    setErrors([]);
-    setFileName("");
 
     // Allow only supported file extensions
     const allowedExtensions = [".jsonl"];
@@ -48,8 +43,6 @@ function App() {
 
     if (!isValidExtension) {
       setErrorMessage("Invalid file format. Please upload a JSONL");
-      setIsLoading(false);
-      setFileName("");
       event.target.value = "";
       return;
     }
@@ -59,11 +52,12 @@ function App() {
 
     if (file.size > MAX_FILE_SIZE) {
       setErrorMessage("File is too large. Maximum allowed size is 10 MB.");
-      setIsLoading(false);
-      setFileName("");
       event.target.value = "";
       return;
     }
+
+    handleResetFilters();
+    setIsLoading(true);
 
     try {
       const fileContent = await file.text();
@@ -73,7 +67,6 @@ function App() {
       setErrors(result.errors);
       setFileName(file.name);
     } catch (error) {
-      setFileName("");
       setErrorMessage("Unable to read the selected file.");
       console.error(error);
     } finally {
@@ -196,7 +189,15 @@ function App() {
         </>
       )}
       
-      <EventList events={filteredEvents} />
+      <EventList
+        onFileUpload={handleFileUpload}
+        onResetFilters={handleResetFilters}
+        isLoading={isLoading}
+        errorMessage={errorMessage}
+        hasUploadedFile={Boolean(fileName)}
+        totalEventCount={events.length}
+        events={filteredEvents}
+      />
       <ParseErrors errors={errors} />
       <br/>
       <Footer />

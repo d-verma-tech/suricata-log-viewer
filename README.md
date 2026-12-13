@@ -15,6 +15,25 @@ A browser-based network security log analyzer built with React and JavaScript. I
 - **Analytics:** Visualize event distribution, alert severity, and event timelines.
 - **Responsive UI:** Dashboard layout adapts to different screen sizes.
 
+## Application Preview
+
+### Main Screen
+![Home](screenshots/main.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Working Demo
+
+[Watch Application Demo](demo/application-demo.mp4)
+
+## Sample Data
+
+A sample Suricata EVE JSONL file is available in the `sample-data/` folder.
+
+You can use this file to test the application's log parsing,
+filtering, event details and analytics features.
+
 ## Technology Stack
 
 - React

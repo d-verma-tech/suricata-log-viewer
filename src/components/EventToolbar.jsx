@@ -44,10 +44,10 @@ function EventToolbar({
           onChange={(event) => onSeverityChange(event.target.value)}
         >
           <option value="all">All Severities</option>
-          <option value="1">Critical (1)</option>
-          <option value="2">High (2)</option>
-          <option value="3">Medium (3)</option>
-          <option value="4">Low (4)</option>
+          <option value="1">Critical</option>
+          <option value="2">High</option>
+          <option value="3">Medium</option>
+          <option value="4">Low</option>
           <option value="unknown">Unknown Severity</option>
           <option value="other">Other Values</option>
         </select>

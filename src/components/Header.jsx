@@ -18,30 +18,38 @@ function Header({ onFileUpload, fileName, isLoading, errorMessage }) {
             </div>
           </div>
 
-          <div className="d-flex align-items-center gap-3">
+          <div className="d-flex align-items-end gap-3">
+            
+
             {fileName && (
-              <span className="loaded-file">
-                {fileName}
-              </span>
+              <div className="d-flex flex-column align-items-end">
+                <label className="btn btn-primary btn-sm upload-button">
+                  {isLoading ? "Loading..." : "Upload JSONL"}
+
+                  <input
+                    type="file"
+                    accept=".jsonl"
+                    onChange={onFileUpload}
+                    disabled={isLoading}
+                    hidden
+                  />
+                </label>
+
+                {fileName && (
+                  <div className="loaded-file">
+                    {fileName}
+                  </div>
+                )}
+                
+                {errorMessage && (
+                  <div className="error-message" role="alert">
+                    {errorMessage}
+                  </div>
+                )}
+              </div>
             )}
-
-            <label className="btn btn-primary btn-sm upload-button">
-              {isLoading ? "Loading..." : "Upload JSONL"}
-
-              <input
-                type="file"
-                accept=".jsonl"
-                onChange={onFileUpload}
-                disabled={isLoading}
-                hidden
-              />
-            </label>
           </div>
         </div>
-
-        {errorMessage && (
-          <div className="error-message">{errorMessage}</div>
-        )}
 
         {/* Page Title */}
         <div className="header-title mt-4">

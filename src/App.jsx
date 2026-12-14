@@ -26,9 +26,7 @@ function App() {
   const [sortOrder, setSortOrder] = useState("newest");
   const [selectedSeverity, setSelectedSeverity] = useState("all");
   
-  async function handleFileUpload(event) {
-    const file = event.target.files?.[0];
-
+  async function processFile(file, clearInput = () => {}) {
     if (!file) return;
 
     setErrorMessage("");
@@ -43,7 +41,7 @@ function App() {
 
     if (!isValidExtension) {
       setErrorMessage("Invalid file format. Please upload a JSONL");
-      event.target.value = "";
+      clearInput();
       return;
     }
 
@@ -52,7 +50,7 @@ function App() {
 
     if (file.size > MAX_FILE_SIZE) {
       setErrorMessage("File is too large. Maximum allowed size is 10 MB.");
-      event.target.value = "";
+      clearInput();
       return;
     }
 
@@ -71,8 +69,19 @@ function App() {
       console.error(error);
     } finally {
       setIsLoading(false);
-      event.target.value = "";
+      clearInput();
     }
+  }
+
+  function handleFileUpload(event) {
+    const input = event.currentTarget;
+    return processFile(input.files?.[0], () => {
+      input.value = "";
+    });
+  }
+
+  function handleFileDrop(file) {
+    return processFile(file);
   }
 
   const handleResetFilters = () => {
@@ -162,44 +171,80 @@ function App() {
   return (
     <div className="app-container">
       <Header onFileUpload={handleFileUpload} fileName={fileName} isLoading={isLoading} errorMessage={errorMessage} />
-      
-      {events.length > 0 && (
-        <>
-          <DashboardStats
-            totalEvents={events.length}
-            alertCount={eventSummary.alertCount}
-            criticalCount={eventSummary.criticalCount}
-            invalidLines={errors.length}
+
+      {!fileName ? (
+        <main className="landing-main">
+          <div className="landing-intro">
+            <h2>Network Security Events</h2>
+            <p>Monitor, filter and investigate network activity</p>
+          </div>
+          <EventList
+            onFileUpload={handleFileUpload}
+            onFileDrop={handleFileDrop}
+            onResetFilters={handleResetFilters}
+            isLoading={isLoading}
+            errorMessage={errorMessage}
+            hasUploadedFile={false}
+            totalEventCount={events.length}
+            events={filteredEvents}
           />
-          <Suspense
-            fallback={<div className="analytics-empty">Loading analytics...</div>}
-          >
-            <AnalyticsDashboard events={events} />
-          </Suspense>
-          <EventToolbar
-            eventTypes={eventSummary.eventTypes}
-            selectedType={selectedType}
-            onTypeChange={setSelectedType}
-            selectedSeverity={selectedSeverity}
-            onSeverityChange={setSelectedSeverity}
-            sortOrder={sortOrder}
-            onSortChange={setSortOrder}
-            onReset={handleResetFilters}
+        </main>
+      ) : (
+        <main className="dashboard-main">
+          <div className="dashboard-page-heading">
+            <div>
+              <h2>Network Security Events</h2>
+              <p>Monitor, filter and investigate network activity</p>
+            </div>
+            <span className="parsed-events-count">
+              {events.length} parsed events
+            </span>
+          </div>
+
+          {events.length > 0 && (
+            <section className="dashboard-overview">
+              <DashboardStats
+                totalEvents={events.length}
+                alertCount={eventSummary.alertCount}
+                criticalCount={eventSummary.criticalCount}
+                invalidLines={errors.length}
+              />
+              <Suspense
+                fallback={<div className="analytics-empty">Loading analytics...</div>}
+              >
+                <AnalyticsDashboard events={events} />
+              </Suspense>
+            </section>
+          )}
+
+          {events.length > 0 && (
+            <EventToolbar
+              eventTypes={eventSummary.eventTypes}
+              selectedType={selectedType}
+              onTypeChange={setSelectedType}
+              selectedSeverity={selectedSeverity}
+              onSeverityChange={setSelectedSeverity}
+              sortOrder={sortOrder}
+              onSortChange={setSortOrder}
+              onReset={handleResetFilters}
+              visibleEventCount={filteredEvents.length}
+              totalEventCount={events.length}
+            />
+          )}
+
+          <EventList
+            onFileUpload={handleFileUpload}
+            onFileDrop={handleFileDrop}
+            onResetFilters={handleResetFilters}
+            isLoading={isLoading}
+            errorMessage={errorMessage}
+            hasUploadedFile={Boolean(fileName)}
+            totalEventCount={events.length}
+            events={filteredEvents}
           />
-        </>
+          <ParseErrors errors={errors} />
+        </main>
       )}
-      
-      <EventList
-        onFileUpload={handleFileUpload}
-        onResetFilters={handleResetFilters}
-        isLoading={isLoading}
-        errorMessage={errorMessage}
-        hasUploadedFile={Boolean(fileName)}
-        totalEventCount={events.length}
-        events={filteredEvents}
-      />
-      <ParseErrors errors={errors} />
-      <br/>
       <Footer />
     </div>
   );

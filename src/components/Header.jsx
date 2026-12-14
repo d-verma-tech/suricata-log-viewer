@@ -3,10 +3,7 @@ function Header({ onFileUpload, fileName, isLoading, errorMessage }) {
   return (
     <header className="dashboard-header">
       <div className="container">
-
-        {/* Brand and Upload */}
-        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3">
-
+        <div className="header-top">
           <div className="d-flex align-items-center gap-3">
             <div className="brand-icon">S</div>
 
@@ -18,47 +15,36 @@ function Header({ onFileUpload, fileName, isLoading, errorMessage }) {
             </div>
           </div>
 
-          <div className="d-flex align-items-end gap-3">
-            
-
-            {fileName && (
-              <div className="d-flex flex-column align-items-end">
-                <label className="btn btn-primary btn-sm upload-button">
-                  {isLoading ? "Loading..." : "Upload JSONL"}
-
-                  <input
-                    type="file"
-                    accept=".jsonl"
-                    onChange={onFileUpload}
-                    disabled={isLoading}
-                    hidden
-                  />
-                </label>
-
-                {fileName && (
-                  <div className="loaded-file">
-                    {fileName}
-                  </div>
-                )}
-                
-                {errorMessage && (
-                  <div className="error-message" role="alert">
-                    {errorMessage}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+          {!fileName ? (
+            <span className="local-only-badge">
+              <i className="bi bi-lock" aria-hidden="true"></i>
+              Runs locally in your browser
+            </span>
+          ) : (
+            <div className="header-upload">
+              <span className="loaded-file">
+                <i className="bi bi-file-earmark-text" aria-hidden="true"></i>
+                {fileName}
+              </span>
+              <label className="btn btn-primary btn-sm upload-button">
+                {isLoading ? "Loading..." : "Upload JSONL"}
+                <input
+                  type="file"
+                  accept=".jsonl"
+                  onChange={onFileUpload}
+                  disabled={isLoading}
+                  hidden
+                />
+              </label>
+              
+            </div>
+          )}
         </div>
-
-        {/* Page Title */}
-        <div className="header-title mt-4">
-          <h2>Network Security Events</h2>
-          <p className="mb-0">
-            Monitor, filter and investigate network activity
-          </p>
-        </div>
-
+        {errorMessage && (
+                <div className="error-message" role="alert">
+                  {errorMessage}
+                </div>
+              )}
       </div>
     </header>
   );

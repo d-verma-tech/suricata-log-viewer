@@ -8,9 +8,11 @@ function EventToolbar({
   sortOrder,
   onSortChange,
   onReset,
+  visibleEventCount,
+  totalEventCount,
 }) {
   return (
-    <div className="d-flex flex-wrap align-items-end gap-3 p-3 bg-light border-bottom">
+    <div className="event-toolbar">
       {/* Event type filter */}
       <div>
         <label className="form-label small" htmlFor="event-type-filter">
@@ -72,12 +74,15 @@ function EventToolbar({
       {/* Reset filters */}
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm"
+        className="btn btn-outline-secondary btn-sm reset-filters-button"
         onClick={onReset}
       >
-        <i className="bi bi-arrow-counterclockwise me-1"></i>
+        <i className="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>
         Reset Filters
       </button>
+      <span className="event-count">
+        Showing {visibleEventCount} of {totalEventCount}
+      </span>
     </div>
   );
 }

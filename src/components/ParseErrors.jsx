@@ -7,9 +7,9 @@ function ParseErrors({ errors }) {
   return (
     <section className="parse-errors">
       <div className="parse-errors-header">
-        <i className="bi bi-exclamation-triangle-fill me-2"></i>
+        <i className="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
         Invalid JSON Lines
-        <span className="badge bg-danger ms-2">
+        <span className="parse-errors-count">
           {errors.length}
         </span>
       </div>

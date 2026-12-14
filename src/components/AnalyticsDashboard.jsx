@@ -4,16 +4,16 @@ import { useMemo } from "react";
 import {
   BarChart,
   Bar,
+  Cell,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   PieChart,
   Pie,
-  Cell,
   Legend,
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
 } from "recharts";
 
 import { normalizeTimestamp } from "../utils/formatTimestamp";
@@ -124,22 +124,10 @@ function AnalyticsDashboard({ events = [] }) {
   }, [events]);
 
   const hasEvents = events.length > 0;
+  const alertTotal = severityData.reduce((total, item) => total + item.count, 0);
 
   return (
-
-    
     <section className="analytics-section">
-      <div className="analytics-heading">
-        <div>
-          <h4>Security Analytics</h4>
-          <p>Overview of events in the uploaded log file</p>
-        </div>
-
-        <span className="analytics-count">
-          {events.length} parsed events
-        </span>
-      </div>
-
       {!hasEvents ? (
         <div className="analytics-empty">
           Upload a JSONL file to view security analytics.
@@ -182,9 +170,15 @@ function AnalyticsDashboard({ events = [] }) {
                   <Bar
                     dataKey="count"
                     name="Events"
-                    fill="#3b82f6"
                     radius={[5, 5, 0, 0]}
-                  />
+                  >
+                    {eventsByType.map((entry) => (
+                      <Cell
+                        key={entry.type}
+                        fill={entry.type === "ALERT" ? "#dc2626" : "#3b82f6"}
+                      />
+                    ))}
+                  </Bar>
                 </BarChart>
               </div>
             ) : (
@@ -202,21 +196,18 @@ function AnalyticsDashboard({ events = [] }) {
             {severityData.length > 0 ? (
               <div className="chart-container">
                 <PieChart
-    responsive
-    style={{ width: "100%", height: "100%" }}
-  >
+                  responsive
+                  style={{ width: "100%", height: "100%" }}
+                >
                   <Pie
                     data={severityData}
                     dataKey="count"
                     nameKey="severity"
-                    cx="50%"
-                    cy="46%"
+                    cx="35%"
+                    cy="50%"
                     outerRadius={82}
                     innerRadius={45}
-                    paddingAngle={3}
-                    label={({ name, percent }) =>
-                      `${name} ${(percent * 100).toFixed(0)}%`
-                    }
+                    paddingAngle={2}
                   >
                     {severityData.map((entry) => (
                       <Cell
@@ -226,8 +217,19 @@ function AnalyticsDashboard({ events = [] }) {
                     ))}
                   </Pie>
                   <Tooltip />
-                  <Legend verticalAlign="bottom" height={30} />
+                  <Legend
+                    align="right"
+                    verticalAlign="middle"
+                    layout="vertical"
+                    formatter={(value) => (
+                      <span className="severity-legend-label">{value}</span>
+                    )}
+                  />
                 </PieChart>
+                <div className="severity-total" aria-label={`${alertTotal} alerts`}>
+                  <strong>{alertTotal}</strong>
+                  <span>alerts</span>
+                </div>
               </div>
             ) : (
               <div className="chart-empty">
@@ -245,7 +247,7 @@ function AnalyticsDashboard({ events = [] }) {
 
             {timelineData.length > 0 ? (
               <div className="chart-container">
-                <LineChart
+                <AreaChart
                   data={timelineData}
                   responsive
                   style={{ width: "100%", height: "100%" }}
@@ -268,16 +270,18 @@ function AnalyticsDashboard({ events = [] }) {
                     tickLine={false}
                   />
                   <Tooltip />
-                  <Line
+                  <Area
                     type="monotone"
                     dataKey="count"
                     name="Events"
                     stroke="#0d9488"
-                    strokeWidth={2.5}
-                    dot={{ r: 4 }}
-                    activeDot={{ r: 6 }}
+                    strokeWidth={2}
+                    fill="#0d9488"
+                    fillOpacity={0.1}
+                    dot={{ r: 3, fill: "#ffffff", strokeWidth: 2 }}
+                    activeDot={{ r: 5 }}
                   />
-                </LineChart>
+                </AreaChart>
               </div>
             ) : (
               <div className="chart-empty">

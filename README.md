@@ -171,9 +171,18 @@ src/
 
 ## AI Assistance Disclosure
 
-AI tools were used as development assistance during parts of the implementation, including understanding the sample data, discussing implementation approaches, UI design, debugging, code review, and test preparation.
+AI tools were used as development assistants during different stages of this project:
 
-I reviewed the suggestions, made the implementation decisions, and tested the application during development.
+- **GitHub Copilot Chat** – Development-related discussions and code review assistance.
+- **ChatGPT** – Understanding the sample data, planning the implementation and discussing technical approaches.
+- **Claude** – UI review and improvement suggestions.
 
-For more details, see [Development Process & AI Assistance Log](submission-docs/DEVELOPMENT-PROCESS-&-AI-ASSISTANCE-LOG.md).
+I reviewed the suggestions, made the implementation decisions, and tested the application during development. AI tools were used to assist my workflow, not as a replacement for understanding and validating the implementation.
 
+### Supporting Documents
+
+The following documents provide additional context on how AI tools were used during development:
+
+- [Copilot Chat](submission-docs/Copilot-Chat.pdf)
+- [Implementation Plan – ChatGPT](submission-docs/Implementation-plan-Chatgpt.docx)
+- [Log Viewer UI Improvements – Claude](submission-docs/Log-viewer-UI-improvement-Claude.pdf)

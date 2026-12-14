@@ -18,14 +18,14 @@ A browser-based network security log analyzer built with React and JavaScript. I
 ## Application Preview
 
 ### Main Screen
-![Home](screenshots/main.png)
+![Home](screenshots/main.png?v=2)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.png?v=2)
 
 ### Working Demo
 
-[Watch Application Demo](demo/application-demo.mp4)
+[Watch Application Demo](demo/application-demo.mp4?v=2)
 
 ## Sample Data
 
